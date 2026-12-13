@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAKELAR · Purwarupa Mode Syariah Satu Sentuhan</title>
+<meta name="claude:search" content="Purwarupa aplikasi sekuritas dengan sidebar yang menampilkan mode syariah satu sentuhan. Pengguna memindai porsi syariah portofolio, menjalankan alur pindah jalur, menguji penahan order, dan menghitung gerbang evaluasi rintisan. Tampilan terang bergaya catatan dengan aksen biru tua dan hijau.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/700.css">
+<style>
+:root{--navy:#15305C;--blue:#2F6DB5;--green:#385723;--red:#A31621;--ink:#1F2329;--muted:#5F6672;--line:#E6E8EC;--soft:#F7F7F5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.55}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--soft);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-weight:700}
+.brand b{font-size:16px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:11px}
+nav button{all:unset;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:13.5px;width:100%;box-sizing:border-box}
+nav button:hover{background:#ECEDEF}nav button.on{background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:600;color:var(--navy)}
+nav .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.switchbox{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.switchbox p{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
+.track{width:48px;height:26px;border-radius:20px;background:#C9CDD3;position:relative;transition:.2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.on .track{background:var(--green)}.on .track::after{left:25px}
+main{padding:28px 40px 60px;max-width:1100px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.tag.sim{color:#7A5B00;border-color:#EAD9A6;background:#FFF9E8}.tag.real{color:var(--green);border-color:#CFE0C3;background:#F3F8EF}
+h1{font-size:28px;margin:10px 0 6px;color:var(--navy)}h2{font-size:20px;margin:0 0 4px;color:var(--navy)}
+.lead{color:var(--muted);max-width:720px;margin:0 0 18px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.big{font-size:30px;font-weight:700;line-height:1.1}.lbl{font-size:12px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch;margin-bottom:18px}
+.bar{height:16px;border-radius:6px;background:#EEF0F3;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:6px}
+.flow{display:flex;gap:8px;align-items:stretch}
+.step{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;font-size:12.5px}
+.step b{display:block;color:#fff;font-size:11.5px;padding:3px 8px;border-radius:6px;margin-bottom:6px;width:max-content}
+.arrow{align-self:center;color:var(--muted);font-weight:700}
+section{display:none}section.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);font-weight:600}
+.pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px}
+.ok{background:#EEF6E9;color:var(--green)}.no{background:#FBECEC;color:var(--red)}.warn{background:#FFF6E0;color:#7A5B00}
+.btn{all:unset;cursor:pointer;background:var(--navy);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600;font-size:13px}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
+.result{margin-top:12px;padding:12px;border-radius:10px;font-weight:600}
+.stepper{display:flex;flex-direction:column;gap:10px}
+.st{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:#EEF0F3;color:var(--muted);flex:none}
+.st.done .dot{background:var(--green);color:#fff}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.offbanner{display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#FBECEC;color:var(--red);font-weight:600;font-size:13px}
+body.off .offbanner{display:block}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.hero,.g3,.g2{grid-template-columns:1fr}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">S</div><div><b>SAKELAR</b><small>Mode syariah satu sentuhan</small></div></div>
+ <nav id="nav">
+  <button data-s="beranda" class="on"><span class="ic" style="background:#5F6672">⌂</span>Beranda</button>
+  <button data-s="pindai"><span class="ic" style="background:var(--navy)">1</span>PINDAI portofolio</button>
+  <button data-s="pindah"><span class="ic" style="background:var(--blue)">2</span>PINDAH jalur</button>
+  <button data-s="pagar"><span class="ic" style="background:var(--green)">3</span>PAGAR order</button>
+  <button data-s="rintisan"><span class="ic" style="background:#7A5B00">◆</span>Gerbang rintisan</button>
+  <button data-s="data"><span class="ic" style="background:#9AA0A8">i</span>Sumber dan batasan</button>
+ </nav>
+ <div class="switchbox">
+  <p>Sakelar ini milik investor dan dapat dimatikan kapan saja.</p>
+  <div class="sw on" id="sw"><div class="track"></div><span id="swtxt">Mode syariah aktif</span></div>
+ </div>
+</aside>
+
+<main>
+<div class="offbanner">Mode syariah dimatikan. PAGAR tidak menyaring order sampai sakelar dinyalakan lagi.</div>
+
+<section id="beranda" class="show">
+ <span class="tag real">Data resmi dan berita bersumber</span>
+ <h1>Tujuh dari sepuluh saham sudah syariah. Investornya belum menyusul.</h1>
+ <p class="lead">SAKELAR menaruh pilihan syariah di dalam akun sekuritas yang sudah dipakai investor. Tidak perlu aplikasi baru atau pendaftaran ulang. Cukup satu sentuhan, lalu tiga modul bekerja.</p>
+ <div class="hero">
+  <div class="card">
+   <div class="lbl">Saham tercatat berstatus syariah (Maret 2026)</div>
+   <div class="bar"><i style="width:70%;background:var(--navy)"></i></div>
+   <div class="lbl">Porsi kapitalisasi saham syariah (Maret 2026)</div>
+   <div class="bar"><i style="width:56%;background:var(--blue)"></i></div>
+   <div class="lbl">Investor syariah terhadap investor saham (Desember 2025)</div>
+   <div class="bar"><i id="barInv" style="width:2.52%;background:var(--green)"></i></div>
+   <div class="note">Sumber: CNBC Indonesia (2026), RRI (2026), KSEI (2025). Porsi investor dihitung ulang di halaman ini.</div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="big" style="color:var(--navy)">70%</div><div class="lbl">saham tercatat sudah masuk kategori syariah</div></div>
+   <div class="card"><div class="big" style="color:var(--green)" id="pctInv">2,52%</div><div class="lbl"><span id="nSyr">217.157</span> investor syariah dari <span id="nSid">8.604.177</span> SID saham</div></div>
+   <div class="card"><div class="big" style="color:var(--blue)">± 20%</div><div class="lbl">investor syariah yang aktif, target BEI 30%</div></div>
+  </div>
+ </div>
+ <h2>Mengapa investor tertahan</h2>
+ <p class="lead">Tiga akar saling mengunci. SAKELAR memotong ketiganya di satu titik, yaitu akun reguler.</p>
+ <div class="flow">
+  <div class="step"><b style="background:#5F6672">Akar 1</b>Jalur syariah dibuka terpisah di anggota bursa penyedia SOTS dan bank syariah.</div><div class="arrow">→</div>
+  <div class="step"><b style="background:#5F6672">Akar 2</b>Setiap langkah tambahan menurunkan kemauan memakai SOTS.</div><div class="arrow">→</div>
+  <div class="step"><b style="background:#5F6672">Akar 3</b>Program berhenti pada informasi, padahal struktur pilihan lebih menentukan.</div><div class="arrow">⇒</div>
+  <div class="step" style="border-color:var(--navy)"><b style="background:var(--navy)">SAKELAR</b>Pilihan syariah pindah ke dalam akun yang sudah ada.</div>
+ </div>
+</section>
+
+<section id="pindai">
+ <span class="tag sim">Portofolio SIMULASI · status DES fiktif</span>
+ <h1>PINDAI portofolio</h1>
+ <p class="lead">PINDAI mencocokkan setiap efek dengan Daftar Efek Syariah. Ubah nilai atau status untuk melihat porsi syariah dihitung ulang.</p>
+ <div class="grid g2">
+  <div class="card"><table id="tblPort"><thead><tr><th>Efek</th><th>Nilai (Rp juta)</th><th>Status DES</th></tr></thead><tbody></tbody></table></div>
+  <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+   <svg id="donut" width="200" height="200" viewBox="0 0 42 42"></svg>
+   <div class="big" id="pctPort" style="color:var(--navy);margin-top:8px">0%</div>
+   <div class="lbl" id="txtPort"></div>
+   <div class="note">Porsi syariah = nilai efek berstatus DES dibagi total nilai portofolio.</div>
+  </div>
+ </div>
+</section>
+
+<section id="pindah">
+ <span class="tag sim">Alur SIMULASI</span>
+ <h1>PINDAH jalur dalam satu sentuhan</h1>
+ <p class="lead">Jalur lama meminta investor membuka layanan baru. PINDAH memakai data e-KYC yang sudah tersimpan di anggota bursa.</p>
+ <div class="grid g2">
+  <div class="card"><h2 style="font-size:15px">Jalur yang berlaku sekarang</h2>
+   <div class="stepper">
+    <div class="st"><div class="dot">1</div><div>Mencari anggota bursa penyedia SOTS</div></div>
+    <div class="st"><div class="dot">2</div><div>Membuka rekening saham syariah baru</div></div>
+    <div class="st"><div class="dot">3</div><div>Membuka rekening dana nasabah di bank syariah</div></div>
+    <div class="st"><div class="dot">4</div><div>Memindahkan dana dan memulai transaksi</div></div>
+   </div>
+   <div class="note">Urutan diringkas dari Kabar Bursa (2025). Tidak ada angka waktu yang diklaim.</div>
+  </div>
+  <div class="card"><h2 style="font-size:15px">Dengan SAKELAR</h2>
+   <div class="stepper" id="newSteps">
+    <div class="st"><div class="dot">1</div><div>Konfirmasi data e-KYC yang sudah ada</div></div>
+    <div class="st"><div class="dot">2</div><div>Subrekening efek syariah dibuat pada SID yang sama</div></div>
+    <div class="st"><div class="dot">3</div><div>Rekening dana syariah tersambung lewat bank mitra</div></div>
+   </div>
+   <div style="margin-top:12px;display:flex;gap:8px"><span class="btn" id="btnPindah">Jalankan PINDAH</span><span class="btn ghost" id="btnReset">Ulang</span></div>
+   <div class="result ok" id="pindahRes" style="display:none">Jalur syariah aktif. Efek berstatus DES dari PINDAI siap dipantau PAGAR.</div>
+  </div>
+ </div>
+</section>
+
+<section id="pagar">
+ <span class="tag sim">Order SIMULASI · ambang dari POJK 8/2025</span>
+ <h1>PAGAR order dan peringatan dini</h1>
+ <p class="lead">PAGAR menahan order atas efek di luar DES dan transaksi margin atau short selling. PAGAR juga memantau rasio utang berbasis bunga terhadap ambang yang diperketat dari 45% menuju 33%.</p>
+ <div class="grid g2">
+  <div class="card">
+   <label>Efek</label><select id="oEfek"></select>
+   <label>Jenis transaksi</label><select id="oJenis"><option value="tunai">Beli tunai</option><option value="margin">Beli margin</option><option value="short">Short selling</option></select>
+   <label>Jumlah (lot)</label><input id="oLot" type="number" value="10" min="1">
+   <div style="margin-top:12px"><span class="btn" id="btnOrder">Kirim order</span></div>
+   <div class="result" id="orderRes" style="display:none"></div>
+  </div>
+  <div class="card">
+   <h2 style="font-size:15px">Pemantauan rasio utang berbasis bunga</h2>
+   <table id="tblWatch"><thead><tr><th>Efek</th><th>Rasio utang</th><th>Terhadap 45%</th><th>Terhadap 33%</th></tr></thead><tbody></tbody></table>
+   <div class="note">Peringatan hanya bersifat dini. Status syariah tetap mengikuti DES yang ditetapkan OJK.</div>
+  </div>
+ </div>
+</section>
+
+<section id="rintisan">
+ <span class="tag real">Garis dasar dan target dari BEI</span>
+ <h1>Gerbang evaluasi rintisan 2027</h1>
+ <p class="lead">Rintisan berjalan dua belas bulan di Jawa Timur. Isi jumlah pengguna dan pengguna aktif untuk melihat keputusan gerbang.</p>
+ <div class="grid g2">
+  <div class="card">
+   <label>Pengguna rintisan yang menyalakan SAKELAR</label><input id="rUser" type="number" value="1000" min="1">
+   <label>Pengguna yang aktif bertransaksi</label><input id="rAktif" type="number" value="260" min="0">
+   <div class="note">Contoh angka di atas hanya pengisi formulir. Angka sebenarnya diukur saat rintisan.</div>
+  </div>
+  <div class="card">
+   <svg width="100%" height="90" viewBox="0 0 400 90" id="gauge"></svg>
+   <div class="big" id="rPct" style="color:var(--navy)">0%</div>
+   <div class="result" id="rRes"></div>
+  </div>
+ </div>
+</section>
+
+<section id="data">
+ <h1>Sumber dan batasan purwarupa</h1>
+ <div class="card"><table>
+  <thead><tr><th>Bagian</th><th>Status</th><th>Keterangan</th></tr></thead>
+  <tbody>
+   <tr><td>Porsi 70%, 56%, 2,52%</td><td><span class="pill ok">Dihitung nyata</span></td><td>217.157 dibagi 8.604.177, dari RRI (2026) dan KSEI (2025). Porsi saham dan kapitalisasi dari CNBC Indonesia (2026)</td></tr>
+   <tr><td>Ambang 45% dan 33%</td><td><span class="pill ok">Dihitung nyata</span></td><td>POJK 8/2025 Pasal 2 ayat (1) dan ayat (2)</td></tr>
+   <tr><td>Garis dasar 20% dan target 30%</td><td><span class="pill ok">Dihitung nyata</span></td><td>RRI (2026), keterangan BEI</td></tr>
+   <tr><td>Portofolio, status DES, rasio utang per efek</td><td><span class="pill warn">Disimulasikan</span></td><td>Nama efek fiktif, tidak menggambarkan emiten nyata</td></tr>
+   <tr><td>Alur PINDAH dan order</td><td><span class="pill warn">Disimulasikan</span></td><td>Tidak tersambung ke anggota bursa, bank, atau KSEI</td></tr>
+  </tbody></table>
+  <div class="note">Seluruh keadaan disimpan di memori peramban. Tidak ada data pribadi yang dikirim ke mana pun.</div>
+ </div>
+</section>
+</main>
+</div>
+<script>
+const fmt=n=>n.toLocaleString('id-ID');
+const pct=(a,b)=>(a/b*100).toFixed(2).replace('.',',');
+// data resmi
+const SYR=217157, SID=8604177;
+document.getElementById('pctInv').textContent=pct(SYR,SID)+'%';
+// navigasi
+const nav=document.querySelectorAll('#nav button');
+nav.forEach(b=>b.onclick=()=>{nav.forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===b.dataset.s));window.scrollTo(0,0)});
+// sakelar
+let ON=true;const sw=document.getElementById('sw');
+sw.onclick=()=>{ON=!ON;sw.classList.toggle('on',ON);document.body.classList.toggle('off',!ON);document.getElementById('swtxt').textContent=ON?'Mode syariah aktif':'Mode syariah mati'};
+// portofolio SIMULASI
+const P=[{e:'EMITEN A',v:40,des:true,r:18},{e:'EMITEN B',v:25,des:false,r:52},{e:'EMITEN C',v:15,des:true,r:38},{e:'EMITEN D',v:10,des:true,r:12},{e:'EMITEN E',v:6,des:false,r:61},{e:'EMITEN F',v:4,des:true,r:44}];
+function drawPort(){
+ const tb=document.querySelector('#tblPort tbody');tb.innerHTML='';
+ P.forEach((p,i)=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${p.e}</td><td><input type="number" min="0" value="${p.v}" style="width:90px" data-i="${i}"></td><td><span class="pill ${p.des?'ok':'no'}" data-t="${i}" style="cursor:pointer">${p.des?'Masuk DES':'Di luar DES'}</span></td>`;tb.appendChild(tr)});
+ tb.querySelectorAll('input').forEach(x=>x.oninput=()=>{P[x.dataset.i].v=+x.value||0;calc()});
+ tb.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{P[x.dataset.t].des=!P[x.dataset.t].des;drawPort();drawWatch();fillOrder()});
+ calc();}
+function calc(){const tot=P.reduce((a,p)=>a+p.v,0),s=P.filter(p=>p.des).reduce((a,p)=>a+p.v,0);const q=tot?s/tot:0;
+ document.getElementById('pctPort').textContent=(q*100).toFixed(1).replace('.',',')+'% syariah';
+ document.getElementById('txtPort').textContent=`Rp${fmt(s)} juta dari Rp${fmt(tot)} juta sudah berstatus DES`;
+ const C=2*Math.PI*15.915;document.getElementById('donut').innerHTML=`<circle cx="21" cy="21" r="15.915" fill="none" stroke="#EEF0F3" stroke-width="6"/><circle cx="21" cy="21" r="15.915" fill="none" stroke="#15305C" stroke-width="6" stroke-dasharray="${q*100} ${100-q*100}" stroke-dashoffset="25"/>`;}
+// pindah
+const steps=[...document.querySelectorAll('#newSteps .st')];
+document.getElementById('btnPindah').onclick=()=>{steps.forEach((s,i)=>setTimeout(()=>s.classList.add('done'),i*450));setTimeout(()=>document.getElementById('pindahRes').style.display='block',steps.length*450)};
+document.getElementById('btnReset').onclick=()=>{steps.forEach(s=>s.classList.remove('done'));document.getElementById('pindahRes').style.display='none'};
+// pagar
+function fillOrder(){const s=document.getElementById('oEfek');const v=s.value;s.innerHTML=P.map(p=>`<option>${p.e}</option>`).join('');if(v)s.value=v}
+document.getElementById('btnOrder').onclick=()=>{const e=P.find(p=>p.e===document.getElementById('oEfek').value),j=document.getElementById('oJenis').value,l=+document.getElementById('oLot').value||0;const r=document.getElementById('orderRes');r.style.display='block';
+ if(!ON){r.className='result warn';r.textContent=`Order ${l} lot ${e.e} diteruskan tanpa penyaringan karena sakelar mati.`;return}
+ if(!e.des){r.className='result no';r.textContent=`Ditahan. ${e.e} tidak masuk Daftar Efek Syariah.`;return}
+ if(j!=='tunai'){r.className='result no';r.textContent=`Ditahan. Transaksi ${j==='margin'?'margin':'short selling'} tidak sesuai prinsip syariah pasar reguler.`;return}
+ r.className='result ok';r.textContent=`Diteruskan. Beli tunai ${l} lot ${e.e} lolos penyaringan syariah.`};
+function drawWatch(){document.querySelector('#tblWatch tbody').innerHTML=P.map(p=>{const a=p.r<=45?'<span class="pill ok">Memenuhi</span>':'<span class="pill no">Melebihi</span>';const b=p.r<=33?'<span class="pill ok">Aman</span>':(p.r<=45?'<span class="pill warn">Perlu dipantau</span>':'<span class="pill no">Melebihi</span>');return `<tr><td>${p.e}</td><td>${p.r}%</td><td>${a}</td><td>${b}</td></tr>`}).join('')}
+// rintisan
+function gate(){const u=+document.getElementById('rUser').value||0,a=+document.getElementById('rAktif').value||0;const q=u?a/u*100:0;
+ document.getElementById('rPct').textContent=q.toFixed(1).replace('.',',')+'% aktif';
+ const x=v=>20+Math.min(v,50)/50*360;
+ document.getElementById('gauge').innerHTML=`<rect x="20" y="30" width="360" height="18" rx="6" fill="#EEF0F3"/><rect x="20" y="30" width="${x(q)-20}" height="18" rx="6" fill="${q>=30?'#385723':q>20?'#2F6DB5':'#A31621'}"/><line x1="${x(20)}" x2="${x(20)}" y1="22" y2="56" stroke="#5F6672" stroke-dasharray="3 3"/><text x="${x(20)}" y="72" font-size="11" text-anchor="middle" fill="#5F6672">garis dasar 20%</text><line x1="${x(30)}" x2="${x(30)}" y1="22" y2="56" stroke="#15305C"/><text x="${x(30)}" y="16" font-size="11" text-anchor="middle" fill="#15305C">target 30%</text>`;
+ const r=document.getElementById('rRes');
+ if(q>=30){r.className='result ok';r.textContent='Target tercapai. Lanjut ke perluasan nasional.'}
+ else if(q>20){r.className='result warn';r.textContent='Melampaui garis dasar. Lanjut dengan penyesuaian.'}
+ else{r.className='result no';r.textContent='Tidak melampaui garis dasar. Rintisan dihentikan.'}}
+['rUser','rAktif'].forEach(i=>document.getElementById(i).oninput=gate);
+drawPort();drawWatch();fillOrder();gate();
+</script>
+</body>
+</html>
